@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Painel Dallas</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg,#0c0c0c,#141414);
+    color: white;
+}
+
+.topo {
+    background: #1b1b1b;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+    box-shadow: 0 0 20px #000;
+}
+
+.logo {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #111;
+    padding: 4px;
+}
+
+.nome {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.card {
+    background: #1e1e1e;
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 0 18px rgba(0,0,0,0.6);
+}
+
+.status {
+    color: #44ff44;
+    font-weight: bold;
+}
+
+.btn {
+    padding: 14px 18px;
+    border-radius: 16px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-ip {
+    background: #2a2a2a;
+    color: #fff;
+}
+
+.btn-ip:hover {
+    background: #333;
+    transform: scale(1.05);
+}
+
+.btn-discord {
+    display: inline-block;
+    text-decoration: none;
+    background: #5865F2;
+    color: white;
+    border-radius: 16px;
+    padding: 14px 20px;
+}
+
+.btn-discord:hover {
+    background: #4752c4;
+    transform: scale(1.05);
+}
+
+.ip-box {
+    background: #111;
+    border-radius: 14px;
+    padding: 14px;
+    font-family: monospace;
+    font-size: 16px;
+    min-width: 170px;
+}
+
+.ip-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 12px;
+}
+</style>
+
+<script>
+function mostrarIP() {
+    document.getElementById("areaIP").style.display = "flex";
+    document.getElementById("btnMostrar").style.display = "none";
+}
+
+function copiarIP() {
+    const ip = document.getElementById("iptexto").innerText;
+    navigator.clipboard.writeText(ip);
+    alert("IP copiado: " + ip);
+}
+</script>
+
+</head>
+<body>
+
+<div class="topo">
+    <img src="logo.png" class="logo">
+    <div class="nome">Painel Dallas</div>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Status do Servidor</h2>
+        <p>Status: <span class="status">ONLINE</span></p>
+        <p>Gamemode: Roleplay</p>
+        <p>Players: 0 / 100</p>
+    </div>
+
+    <div class="card">
+        <h2>Conectar no Servidor</h2>
+
+        <button class="btn btn-ip" onclick="mostrarIP()" id="btnMostrar">
+            Mostrar IP
+        </button>
+
+        <div id="areaIP" class="ip-row" style="display:none;">
+            <div class="ip-box" id="iptexto">
+                177.221.64.77:7778
+            </div>
+
+            <button class="btn btn-ip" onclick="copiarIP()">
+                Copiar
+            </button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Comunidade</h2>
+        <a href="https://discord.gg/46mbwFhzS" target="_blank" class="btn-discord">
+            Entrar no Discord
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
